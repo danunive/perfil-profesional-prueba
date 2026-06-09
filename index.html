@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daniela Anaya Rojas — Perfil Profesional</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=EB+Garamond:wght@400;600&family=DM+Mono:wght@400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --G:  #568203;
+      --GL: #EAF0D8;
+      --GM: #6fa004;
+      --GD: #3a5902;
+      --BG: #F7F5EF;
+      --FG: #1A1A14;
+      --MUTED: #626B50;
+      --CARD: #FDFCF7;
+      --BORDER: rgba(86,130,3,0.18);
+      --sans: 'DM Sans', sans-serif;
+      --serif: 'EB Garamond', Georgia, serif;
+      --mono: 'DM Mono', monospace;
+    }
+
+    body {
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background: var(--BG);
+      color: var(--FG);
+      font-family: var(--sans);
+      font-size: 16px;
+    }
+
+    /* ── HEADER ── */
+    header {
+      flex-shrink: 0;
+      background: var(--G);
+      color: var(--BG);
+      padding: 1.25rem 3.236rem;
+    }
+    .header-inner {
+      max-width: 72rem;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    @media (min-width: 768px) {
+      .header-inner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1.5rem;
+      }
+    }
+    header h1 {
+      font-family: var(--serif);
+      font-size: clamp(1.6rem, 4vw, 2.618rem);
+      font-weight: 400;
+      line-height: 1.2;
+      color: var(--BG);
+    }
+    .header-sub {
+      font-size: 0.75rem;
+      margin-top: 0.125rem;
+      letter-spacing: 0.03em;
+      color: rgba(247,245,239,0.6);
+    }
+    .contact-block {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      font-size: 0.7rem;
+      color: rgba(247,245,239,0.73);
+    }
+    @media (min-width: 768px) {
+      .contact-block { text-align: right; }
+      .contact-item { justify-content: flex-end; }
+    }
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 0.375rem;
+      color: rgba(247,245,239,0.73);
+      text-decoration: none;
+      transition: opacity 0.15s;
+    }
+    .contact-item:hover { opacity: 1; color: var(--BG); }
+    .contact-item svg { width: 10px; height: 10px; flex-shrink: 0; }
+
+    /* ── NAV ── */
+    nav {
+      flex-shrink: 0;
+      background: var(--CARD);
+      border-bottom: 1px solid var(--BORDER);
+      padding: 0.75rem 3.236rem;
+      overflow-x: auto;
+    }
+    .nav-inner {
+      max-width: 72rem;
+      margin: 0 auto;
+      display: flex;
+      gap: 0.5rem;
+      width: max-content;
+    }
+    @media (min-width: 768px) { .nav-inner { width: auto; } }
+    .tab-btn {
+      white-space: nowrap;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      font-family: var(--sans);
+      padding: 0.5rem 1.25rem;
+      border-radius: 9999px;
+      border: 1.5px solid rgba(86,130,3,0.27);
+      background: white;
+      color: var(--G);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn.active {
+      background: var(--G);
+      color: var(--BG);
+      border-color: var(--G);
+      box-shadow: 0 1px 6px rgba(86,130,3,0.2);
+    }
+
+    /* ── MAIN ── */
+    main {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1.618rem 3.236rem;
+    }
+    .main-inner { max-width: 72rem; margin: 0 auto; }
+    @media (max-width: 767px) {
+      header, nav, main { padding-left: 1.25rem; padding-right: 1.25rem; }
+    }
+
+    /* ── PANELS ── */
+    .panel { display: none; flex-direction: column; gap: 1.25rem; }
+    .panel.active { display: flex; }
+
+    /* ── REUSABLE ── */
+    .section-label {
+      font-size: 0.625rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--GM);
+      margin-bottom: 0.5rem;
+    }
+    .divider { height: 1px; background: var(--BORDER); }
+    .tag {
+      display: inline-block;
+      font-size: 0.6875rem;
+      padding: 0.125rem 0.5rem;
+      border-radius: 9999px;
+      font-weight: 500;
+      line-height: 1;
+      background: var(--GL);
+      color: var(--GD);
+      border: 1px solid rgba(86,130,3,0.13);
+    }
+    .bullet-list { list-style: none; display: flex; flex-direction: column; gap: 0.25rem; }
+    .bullet-item {
+      display: flex;
+      gap: 0.5rem;
+      font-size: 0.75rem;
+      line-height: 1.6;
+      color: rgba(26,26,20,0.8);
+    }
+    .bullet-arrow { flex-shrink: 0; margin-top: 0.125rem; font-size: 0.625rem; color: var(--GM); }
+
+    /* ── PERFIL ── */
+    .perfil-text { font-size: 0.75rem; line-height: 1.6; color: rgba(26,26,20,0.8); margin-bottom: 0.375rem; }
+    .perfil-text strong { color: var(--G); }
+    .edu-cert-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+    @media (min-width: 768px) {
+      .edu-cert-grid {
+        grid-template-columns: 61.8fr 38.2fr;
+        gap: 1.5rem;
+      }
+      .cert-col {
+        border-left: 1px solid var(--BORDER);
+        padding-left: 1rem;
+      }
+    }
+    .edu-item { display: flex; gap: 0.5rem; margin-bottom: 0.5rem; }
+    .edu-item-text .title { font-size: 0.75rem; font-weight: 500; color: var(--FG); line-height: 1.3; }
+    .edu-item-text .sub { font-size: 0.6875rem; color: var(--MUTED); }
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.75rem 1rem;
+    }
+    @media (min-width: 640px) { .skills-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (min-width: 768px) { .skills-grid { grid-template-columns: repeat(5, 1fr); gap: 0.75rem 1.5rem; } }
+    .skill-group-label {
+      font-size: 0.625rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--MUTED);
+      margin-bottom: 0.375rem;
+    }
+    .tags-col { display: flex; flex-direction: column; gap: 0.25rem; }
+
+    /* ── EXPERIENCIA / VOLUNTARIADO ── */
+    .timeline { position: relative; }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 7px; top: 8px; bottom: 8px;
+      width: 2px;
+      background: var(--BORDER);
+    }
+    .tl-list { display: flex; flex-direction: column; gap: 1.5rem; }
+    .tl-item { display: flex; gap: 1.25rem; }
+    .tl-node { flex-shrink: 0; width: 16px; margin-top: 3px; position: relative; z-index: 1; }
+    .tl-dot {
+      width: 16px; height: 16px;
+      border-radius: 50%;
+      border: 2px solid var(--G);
+      background: var(--CARD);
+    }
+    .tl-dot.filled { background: var(--G); }
+    .tl-body { flex: 1; }
+    .tl-header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.125rem; }
+    .tl-role { font-family: var(--serif); font-size: 0.875rem; font-weight: 600; color: var(--FG); line-height: 1.3; }
+    .tl-period { font-family: var(--mono); font-size: 0.625rem; color: var(--MUTED); flex-shrink: 0; }
+    .tl-company { font-size: 0.625rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--GM); margin-bottom: 0.5rem; }
+
+    /* Voluntariado cards */
+    .vol-card {
+      flex: 1;
+      background: var(--CARD);
+      border: 1px solid var(--BORDER);
+      border-radius: 0.75rem;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+    .vol-card-header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem; }
+    .vol-title-wrap { display: flex; align-items: center; gap: 0.375rem; }
+    .vol-title { font-family: var(--serif); font-size: 0.875rem; font-weight: 600; color: var(--FG); }
+    .ext-link { color: var(--G); opacity: 0.6; transition: opacity 0.15s; text-decoration: none; display: inline-flex; }
+    .ext-link:hover { opacity: 1; }
+    .vol-org { font-size: 0.625rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--GM); }
+    .vol-desc { font-size: 0.75rem; line-height: 1.6; color: rgba(26,26,20,0.73); }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div>
+      <h1>Daniela Anaya Rojas</h1>
+      <p class="header-sub">Convierto datos dispersos en información estructurada y lista para decidir</p>
+      <p class="header-sub">🌿 Analítica de datos aplicada a sostenibilidad y bioeconomía</p>
+    </div>
+    <div class="contact-block">
+      <a href="mailto:da.anaya.ro@gmail.com" class="contact-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        da.anaya.ro@gmail.com
+      </a>
+      <a href="tel:+573012206317" class="contact-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.15 12 19.79 19.79 0 0 1 1.08 3.4 2 2 0 0 1 3.05 1.2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.09 8.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21 16z"/></svg>
+        +57 301 220 6317
+      </a>
+      <span class="contact-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+        Medellín / Bogotá · Remoto o Presencial
+      </span>
+      <span class="contact-item">100% Disponibilidad para viajar o cambio de residencia</span>
+    </div>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <button class="tab-btn active" onclick="showTab('perfil', this)">Perfil laboral</button>
+    <button class="tab-btn" onclick="showTab('experiencia', this)">Experiencia profesional</button>
+    <button class="tab-btn" onclick="showTab('voluntariado', this)">Voluntariado y proyectos sociales</button>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<main>
+  <div class="main-inner">
+
+    <!-- PERFIL -->
+    <div id="panel-perfil" class="panel active">
+      <div>
+        <p class="section-label">Perfil</p>
+        <p class="perfil-text">
+          Ingeniera Administradora con experiencia coordinando proyectos de analítica de datos en consultoría.
+          He trabajado con equipos de hasta 5 consultores apoyando organizaciones como Grupo Nutresa, JFK y
+          Crecer en proyectos de gestión financiera, comercial, logística de transporte y seguridad de la
+          información, con el objetivo de convertir datos dispersos en información que los equipos puedan usar para decidir.
+        </p>
+        <p class="perfil-text">
+          Me interesa orientar mi experiencia hacia la
+          <strong>analítica de datos ESG</strong>,
+          <strong>mercados de carbono</strong> y
+          <strong>bioeconomía</strong>.
+        </p>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="edu-cert-grid">
+        <div>
+          <p class="section-label">Formación académica</p>
+          <div>
+            <div class="edu-item">
+              <span class="bullet-arrow">▸</span>
+              <div class="edu-item-text">
+                <p class="title">Programa de Liderazgo de Alto Desempeño</p>
+                <p class="sub">SOMOS BLUM · 2026</p>
+              </div>
+            </div>
+            <div class="edu-item">
+              <span class="bullet-arrow">▸</span>
+              <div class="edu-item-text">
+                <p class="title">Curso IA y Cambio Climático</p>
+                <p class="sub">DeepLearning.AI · 2026</p>
+              </div>
+            </div>
+            <div class="edu-item">
+              <span class="bullet-arrow">▸</span>
+              <div class="edu-item-text">
+                <p class="title">Ingeniera Administradora</p>
+                <p class="sub">Universidad Nacional de Colombia · 2013 – 2018</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="cert-col">
+          <p class="section-label">Certificaciones</p>
+          <div>
+            <div class="edu-item">
+              <span class="bullet-arrow">▸</span>
+              <div class="edu-item-text">
+                <p class="title">Generative AI Leader Certification</p>
+                <p class="sub">Google &amp; Ruta N · 2026</p>
+              </div>
+            </div>
+            <div class="edu-item">
+              <span class="bullet-arrow">▸</span>
+              <div class="edu-item-text">
+                <p class="title">dbt Fundamentals</p>
+                <p class="sub">dbt Labs · 2023</p>
+              </div>
+            </div>
+            <div class="edu-item">
+              <span class="bullet-arrow">▸</span>
+              <div class="edu-item-text">
+                <p class="title">Tableau Certified Associate</p>
+                <p class="sub">Tableau · 2019 – 2021</p>
+              </div>
+            </div>
+            <div class="edu-item">
+              <span class="bullet-arrow">▸</span>
+              <div class="edu-item-text">
+                <p class="title">Tableau Analyst</p>
+                <p class="sub">Tableau · 2020</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div>
+        <p class="section-label">Habilidades técnicas</p>
+        <div class="skills-grid">
+          <div>
+            <p class="skill-group-label">Ingeniería de datos</p>
+            <div class="tags-col">
+              <span class="tag">SQL Avanzado</span>
+              <span class="tag">BigQuery</span>
+              <span class="tag">Redshift</span>
+              <span class="tag">dbt</span>
+            </div>
+          </div>
+          <div>
+            <p class="skill-group-label">Visualización &amp; SIG</p>
+            <div class="tags-col">
+              <span class="tag">Tableau</span>
+              <span class="tag">Looker Studio</span>
+              <span class="tag">QuickSight</span>
+              <span class="tag">Excel Avanzado</span>
+              <span class="tag">QGIS</span>
+            </div>
+          </div>
+          <div>
+            <p class="skill-group-label">Análisis &amp; Estrategia</p>
+            <div class="tags-col">
+              <span class="tag">EDA</span>
+              <span class="tag">Limpieza de datos</span>
+              <span class="tag">Data Modeling</span>
+              <span class="tag">Gobierno de datos</span>
+            </div>
+          </div>
+          <div>
+            <p class="skill-group-label">IA Generativa</p>
+            <div class="tags-col">
+              <span class="tag">Prompt Engineering</span>
+              <span class="tag">LLMs</span>
+              <span class="tag">Gemini Enterprise</span>
+              <span class="tag">NotebookLM</span>
+            </div>
+          </div>
+          <div>
+            <p class="skill-group-label">Metodologías &amp; Git</p>
+            <div class="tags-col">
+              <span class="tag">Scrum</span>
+              <span class="tag">Kanban</span>
+              <span class="tag">GitLab</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EXPERIENCIA -->
+    <div id="panel-experiencia" class="panel">
+      <div class="timeline">
+        <div class="tl-list">
+
+          <div class="tl-item">
+            <div class="tl-node"><div class="tl-dot filled"></div></div>
+            <div class="tl-body">
+              <div class="tl-header">
+                <span class="tl-role">Líder Micro Célula de Datos</span>
+                <span class="tl-period">Mayo 2024 – Abril 2026</span>
+              </div>
+              <p class="tl-company">Summan S.A.S — Medellín</p>
+              <ul class="bullet-list">
+                <li class="bullet-item"><span class="bullet-arrow">▸</span><span>Lideré un equipo de 5 consultores en la implementación de proyectos de analítica, acompañando cada fase desde el levantamiento de requerimientos hasta la entrega.</span></li>
+                <li class="bullet-item"><span class="bullet-arrow">▸</span><span>Formulé propuestas de proyectos para el equipo comercial, traduciendo necesidades de negocio en soluciones de datos en AWS (Redshift / S3) y GCP (BigQuery), con modelado en dbt y visualizaciones en Tableau y Looker Studio.</span></li>
+                <li class="bullet-item"><span class="bullet-arrow">▸</span><span>Mapeé, limpié, transformé y automaticé procesos de datos para convertir información dispersa en vistas claras para el seguimiento de indicadores clave.</span></li>
+                <li class="bullet-item"><span class="bullet-arrow">▸</span><span>Clientes: Opperar y Comercial Nutresa (logística y transporte), JFK (procesos comerciales y financieros), Fondo de pensiones Crecer, Eledé y AMSeguros.</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-node"><div class="tl-dot"></div></div>
+            <div class="tl-body">
+              <div class="tl-header">
+                <span class="tl-role">Analista de Datos</span>
+                <span class="tl-period">Mayo 2019 – Mayo 2024</span>
+              </div>
+              <p class="tl-company">Summan S.A.S — Medellín</p>
+              <ul class="bullet-list">
+                <li class="bullet-item"><span class="bullet-arrow">▸</span><span>Lideré la identificación y validación de datos de fuentes internas y externas, asegurando calidad, integridad y confiabilidad para soportar decisiones estratégicas.</span></li>
+                <li class="bullet-item"><span class="bullet-arrow">▸</span><span>Realicé análisis exploratorio de datos (EDA) para identificar patrones, tendencias y oportunidades de optimización orientadas a la toma de decisiones basada en evidencia.</span></li>
+                <li class="bullet-item"><span class="bullet-arrow">▸</span><span>Diseñé y mantuve dashboards e informes ejecutivos en Tableau, Looker Studio y QuickSight, facilitando el monitoreo de indicadores estratégicos para stakeholders.</span></li>
+                <li class="bullet-item"><span class="bullet-arrow">▸</span><span>Contribuí al fortalecimiento de prácticas de gobierno de datos, documentación de metodologías y mejora de procesos de acceso y gestión de información.</span></li>
+                <li class="bullet-item"><span class="bullet-arrow">▸</span><span>Clientes: Renault Sofasa (Finanzas, Comercial, Talento Humano), Corpaul – Zona P, Fondo de pensiones Crecer.</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-node"><div class="tl-dot"></div></div>
+            <div class="tl-body">
+              <div class="tl-header">
+                <span class="tl-role">Consultora SAP Business Planning and Consolidation</span>
+                <span class="tl-period">Sep 2018 – Ene 2019</span>
+              </div>
+              <p class="tl-company">On Business Consulting — Medellín</p>
+              <ul class="bullet-list">
+                <li class="bullet-item"><span class="bullet-arrow">▸</span><span>Brindé soporte técnico y funcional a procesos de planeación financiera y presupuestal mediante SAP BPC, asegurando disponibilidad y consistencia de la información estratégica.</span></li>
+                <li class="bullet-item"><span class="bullet-arrow">▸</span><span>Acompañé a equipos de negocio en resolución de incidencias, levantamiento de requerimientos y optimización de procesos de planeación y presupuesto.</span></li>
+                <li class="bullet-item"><span class="bullet-arrow">▸</span><span>Cliente: Grupo ISA.</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-node"><div class="tl-dot"></div></div>
+            <div class="tl-body">
+              <div class="tl-header">
+                <span class="tl-role">Practicante de Excelencia</span>
+                <span class="tl-period">Ene 2018 – Jul 2018</span>
+              </div>
+              <p class="tl-company">Gobernación de Antioquia — Medellín</p>
+              <ul class="bullet-list">
+                <li class="bullet-item"><span class="bullet-arrow">▸</span><span>Automaticé el cálculo del déficit fiscal para los 125 municipios del departamento mediante macros avanzados en Excel.</span></li>
+                <li class="bullet-item"><span class="bullet-arrow">▸</span><span>Sistematicé bases de datos complejas para consultores externos, reduciendo tiempos de procesamiento de información financiera.</span></li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- VOLUNTARIADO -->
+    <div id="panel-voluntariado" class="panel">
+      <div class="timeline">
+        <div class="tl-list">
+
+          <div class="tl-item">
+            <div class="tl-node"><div class="tl-dot filled"></div></div>
+            <div class="vol-card">
+              <div class="vol-card-header">
+                <div class="vol-title-wrap">
+                  <span class="vol-title">Voluntariado en intercambio de saberes – Proyecto Caracola</span>
+                  <a href="https://www.youtube.com/watch?v=Ryz6RMZT_NY&t=1s" target="_blank" rel="noopener noreferrer" class="ext-link" title="Ver video">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+                  </a>
+                </div>
+                <span class="tl-period">2026</span>
+              </div>
+              <p class="vol-org">Conexión Páramo Mar</p>
+              <p class="vol-desc">Responsable de estructurar financieramente el proyecto y de su ejecución logística. Facilitó el intercambio de saberes entre guardianes de páramos y guardianes de los océanos para fortalecer redes de protección del medio ambiente y mitigación del cambio climático.</p>
+            </div>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-node"><div class="tl-dot"></div></div>
+            <div class="vol-card">
+              <div class="vol-card-header">
+                <span class="vol-title">Tutora de Tableau Desktop</span>
+                <span class="tl-period">2022 – 2023</span>
+              </div>
+              <p class="vol-org">Coderhouse</p>
+              <p class="vol-desc">Participé en 2 cursos motivando y acompañando a estudiantes en herramientas para visualización de datos.</p>
+            </div>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-node"><div class="tl-dot"></div></div>
+            <div class="vol-card">
+              <div class="vol-card-header">
+                <span class="vol-title">Tutora de analítica de datos con perspectiva ética</span>
+                <span class="tl-period">2022</span>
+              </div>
+              <p class="vol-org">She Works</p>
+              <p class="vol-desc">Participé en tutorías fortaleciendo capacidades en analítica de datos para más de 100 mujeres en Colombia.</p>
+            </div>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-node"><div class="tl-dot"></div></div>
+            <div class="vol-card">
+              <div class="vol-card-header">
+                <span class="vol-title">Organizadora WiDS – Women in Data Science Colombia</span>
+                <span class="tl-period">2019 – 2021</span>
+              </div>
+              <p class="vol-org">Comunidad Data Science Fem</p>
+              <p class="vol-desc">Lideré y organicé el Evento WiDS en Colombia para resaltar el trabajo de mujeres que transforman el mundo a través de los datos.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<script>
+  function showTab(id, btn) {
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('panel-' + id).classList.add('active');
+    btn.classList.add('active');
+  }
+</script>
+</body>
+</html>
